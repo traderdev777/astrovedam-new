@@ -90,7 +90,7 @@ export async function runSecurityTests() {
   assert(!matchHtmlSnippet.includes("<iframe"), "Matching UI snippet does not contain raw iframe tag");
 
   // 10. Simulated DOM rendering verification for Numerology phone
-  const phonePayload = "<b onfocus=alert(1)>+91 9019088160</b>";
+  const phonePayload = "<b onfocus=alert(1)>+91 9876543210</b>";
   const safePhone = escapeHtml(phonePayload);
   const numHtmlSnippet = `<strong style="color: #FFF;">नंबर: ${safePhone}</strong>`;
   assert(!numHtmlSnippet.includes("<b onfocus"), "Numerology phone snippet does not contain executable bold element");

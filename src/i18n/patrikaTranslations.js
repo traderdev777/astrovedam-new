@@ -19,7 +19,7 @@ export const PATRIKA_TRANSLATIONS = {
       title: 'AstroVeda • Comprehensive Vedic Mahapatrika & Solutions',
       subtitle: 'Authentic Sanatan Hindu Vedic Horoscope, Advanced Numerology & Cosmic Life Blueprint',
       pageOf: 'Page {p} of 9',
-      helpline: 'Master Helpline: +91 901 908 8160 • Unlimited VIP Access'
+      helpline: 'AstroVedam • Vedic astrology report'
     },
     sections: {
       s1: '1. Seeker Identity & Sacred Birth Particulars',
@@ -119,7 +119,7 @@ export const PATRIKA_TRANSLATIONS = {
       title: 'AstroVeda • वृहत् जन्मपत्रिका एवं सर्वतोभद्र समाधान',
       subtitle: 'सनातन हिन्दू वैदिक ज्योतिष, उन्नत अंक ज्योतिष एवं समग्र जीवन मार्गदर्शन',
       pageOf: 'पृष्ठ {p} / 9',
-      helpline: 'आचार्य हेल्पलाइन: +91 901 908 8160 • असीमित वीआईपी क्लाइंट एक्सेस'
+      helpline: 'AstroVedam • वैदिक ज्योतिष रिपोर्ट'
     },
     sections: {
       s1: '१. जातक परिचय एवं जन्म विवरण',
@@ -219,7 +219,7 @@ export const PATRIKA_TRANSLATIONS = {
       title: 'ಆಸ್ಟ್ರೋವೇದ • ಬೃಹತ್ ಜಾತಕ ಫಲ ಮತ್ತು ಸರ್ವತೋಭದ್ರ ಪರಿಹಾರ',
       subtitle: 'ಪ್ರಾಮಾಣಿಕ ಸನಾತನ ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಮತ್ತು ಸಮಗ್ರ ಜೀವನ ಮಾರ್ಗದರ್ಶಿ',
       pageOf: 'ಪುಟ {p} / 9',
-      helpline: 'ಆಚಾರ್ಯ ಸಹಾಯವಾಣಿ: +91 901 908 8160 • ವಿಐಪಿ ಕ್ಲೈಂಟ್ ಪ್ರವೇಶ'
+      helpline: 'AstroVedam • ವೈದಿಕ ಜ್ಯೋತಿಷ ವರದಿ'
     },
     sections: {
       s1: '೧. ಜಾತಕರ ಪರಿಚಯ ಮತ್ತು ಜನ್ಮ ವಿವರಗಳು',
@@ -319,7 +319,7 @@ export const PATRIKA_TRANSLATIONS = {
       title: 'AstroVeda • बृहत् जन्मपत्रिका व सर्वतोभद्र उपाय',
       subtitle: 'सनातन वैदिक ज्योतिष, प्रगत अंकशास्त्र व समग्र जीवन मार्गदर्शन',
       pageOf: 'पृष्ठ {p} / 9',
-      helpline: 'आचार्य हेल्पलाइन: +91 901 908 8160 • व्हीआयपी क्लायंट प्रवेश'
+      helpline: 'AstroVedam • वैदिक ज्योतिष अहवाल'
     },
     sections: {
       s1: '१. जातक परिचय व जन्म तपशील',
@@ -419,7 +419,7 @@ export const PATRIKA_TRANSLATIONS = {
       title: 'AstroVeda • బృహత్ జన్మపత్రిక & సర్వతోభద్ర పరిహారాలు',
       subtitle: 'ప్రామాణిక సనాతన వైదిక జ్యోతిష్యం, అధునాతన సంఖ్యాశాస్త్రం & సమగ్ర జీవిత మార్గదర్శి',
       pageOf: 'పేజీ {p} / 9',
-      helpline: 'ఆచార్య హెల్ప్‌లైన్: +91 901 908 8160 • వీఐపీ క్లయింట్ యాక్సెస్'
+      helpline: 'AstroVedam • వైదిక జ్యోతిష నివేదిక'
     },
     sections: {
       s1: '౧. జాతకుని పరిచయం & పవిత్ర జన్మ వివరాలు',

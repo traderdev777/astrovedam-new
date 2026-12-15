@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 test_kundali.pdf
+
+# local scratch / generated audit artefacts
+scratch/
+docs/**/*.pdf
+docs/**/*.zip

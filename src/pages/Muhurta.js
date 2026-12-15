@@ -3,13 +3,17 @@
  */
 
 import { findMuhurtas, MUHURTA_TYPES } from '../engines/astrology/muhurta.js';
+import { INDIAN_PLACES, renderIndianPlacesDatalist } from '../utils/indianPlaces.js';
+import { attachWorldPlaceSearch } from '../utils/places.js';
 
 export function renderMuhurtaPage(container) {
   let selectedActivity = 'vivah';
-  let startDate = new Date().toISOString().split('T')[0];
+  const _now = new Date();
+  let startDate = new Date(_now.getTime() - _now.getTimezoneOffset() * 60000).toISOString().split('T')[0]; // local date
+  let place = { ...INDIAN_PLACES[0], tzName: 'Asia/Kolkata' }; // New Delhi default
 
   function renderView() {
-    const data = findMuhurtas(selectedActivity, startDate, 7);
+    const data = findMuhurtas(selectedActivity, startDate, 7, place.lat, place.lon, place.tzName || place.tz);
 
     container.innerHTML = `
       <div class="muhurta-page">
@@ -39,7 +43,10 @@ export function renderMuhurtaPage(container) {
               <strong style="color: var(--gold-400);">${data.activity.name} (${data.activity.nameHi})</strong>
               <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">${data.activity.advice}</div>
             </div>
-            <div style="display: flex; align-items: center; gap: var(--space-2);">
+            <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+              <label style="font-size: var(--text-xs); color: var(--text-secondary);">City:</label>
+              <input type="text" id="m-place-input" list="m-places-list" class="form-input" value="${place.name.replace(/"/g, '&quot;')}" style="width: 200px; padding: 4px 10px; font-size: 12px;" autocomplete="off" />
+              ${renderIndianPlacesDatalist('m-places-list')}
               <label style="font-size: var(--text-xs); color: var(--text-secondary);">Start From:</label>
               <input type="date" id="m-start-date" class="form-input" value="${startDate}" style="width: auto; padding: 4px 10px; font-size: 12px;" />
             </div>
@@ -59,6 +66,7 @@ export function renderMuhurtaPage(container) {
                       ${r.status}
                     </span>
                   </div>
+                  <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 2px;">Sunrise ${r.sunrise} &bull; Sunset ${r.sunset}${r.tithiProhibited ? ' &bull; <span style="color:#EF4444;">Tithi not recommended for this activity</span>' : ''}</div>
                   <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 4px;">
                     Tithi: <strong style="color: var(--text-primary);">${r.tithi}</strong> &bull; Nakshatra: <strong style="color: var(--text-primary);">${r.nakshatra}</strong>
                   </div>
@@ -98,6 +106,12 @@ export function renderMuhurtaPage(container) {
         selectedActivity = btn.getAttribute('data-act');
         renderView();
       });
+    });
+
+    attachWorldPlaceSearch(document.getElementById('m-place-input'), document.getElementById('m-places-list'), (p) => {
+      if (p.name === place.name) return;
+      place = p;
+      renderView();
     });
 
     // Date change event

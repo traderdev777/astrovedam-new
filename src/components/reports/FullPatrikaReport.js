@@ -62,7 +62,8 @@ export function renderFullPatrikaReport(kundali, navamsa, yogas, doshas, userInp
 
   const moon = kundali.planets.find(p => p.name === 'Moon');
   const namingInfo = getLocalizedJanamNaam(moon.nakshatra, moon.pada, langKey);
-  const panchang = calculateDailyPanchang(userInputs.date || '1995-10-24', kundali.birthDetails?.latitude || 25.3176, kundali.birthDetails?.longitude || 82.9739, kundali.birthDetails?.timezone || 5.5);
+  // Birth panchang: limbs at the birth moment (not sunrise); sunrise etc. for the birth date & place
+  const panchang = calculateDailyPanchang(userInputs.date || '1995-10-24', kundali.birthDetails?.latitude ?? 25.3176, kundali.birthDetails?.longitude ?? 82.9739, kundali.birthDetails?.timezone ?? 5.5, { time: userInputs.time || kundali.birthDetails?.time });
   const rawLifeGuidance = generateLifeGuidance(kundali, userInputs);
   const lifeGuidance = {
     ...rawLifeGuidance,

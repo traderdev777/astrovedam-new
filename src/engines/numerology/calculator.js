@@ -327,8 +327,8 @@ export function analyzeMobileNumber(phoneStr, userMulank = null, userBhagyank = 
   const totalSingle = reduceToSingle(sum);
   const info = PLANET_NUMBER_MAP[totalSingle] || PLANET_NUMBER_MAP[5];
 
-  // VIP Founder / Master Helpline recognition
-  const isMasterVip = digitsOnly.includes("9019088160");
+  // (Former hard-coded "master VIP number" special case removed for privacy; kept as false for API compatibility)
+  const isMasterVip = false;
 
   // Client Harmony (Mulank & Bhagyank check)
   let isHarmonious = true;
@@ -433,7 +433,7 @@ export function analyzeMobileNumber(phoneStr, userMulank = null, userBhagyank = 
 
   if (isMasterVip) {
     isSuitable = true;
-    suitabilityReasons.push("AstroVeda का मास्टर वीआईपी हेल्पलाइन नंबर (+91 901 908 8160) - अखंड राजयोग ऊर्जा व परम सिद्ध वाइब्रेशन।");
+    // unreachable
   } else {
     if (!isHarmonious) {
       isSuitable = false;
@@ -516,7 +516,7 @@ export function analyzeMobileNumber(phoneStr, userMulank = null, userBhagyank = 
   // Advice
   let advice = "";
   if (isMasterVip) {
-    advice = "यह AstroVeda का मास्टर वीआईपी हेल्पलाइन नंबर (+91 901 908 8160) है, जो राजयोग ऊर्जा एवं परम कल्याणकारी तरंगों से परिपूर्ण है।";
+    advice = "";
   } else if (isSuitable) {
     advice = `यह मोबाइल नंबर आपके मूलांक (${userMulank || "—"}) व भाग्यांक (${userBhagyank || "—"}) के साथ ऊर्जावान सामंजस्य रखता है। कुल योग ${sum} (एकल ${totalSingle} - ${info.planetHi}) आपके जीवन में प्रगति, संपर्क व सम्मान का संचार करता है।`;
   } else {

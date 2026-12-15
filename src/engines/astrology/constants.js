@@ -128,10 +128,13 @@ export const YOGINI_DASHA = {
 // AYANAMSA VALUES (Reference epoch J2000.0)
 // ============================================
 export const AYANAMSA = {
-  LAHIRI: { name: 'Lahiri (Chitrapaksha)', value2000: 23.853, rate: 50.2388475 / 3600 },
-  KP: { name: 'KP (Krishnamurti)', value2000: 23.864, rate: 50.2388475 / 3600 },
-  RAMAN: { name: 'Raman', value2000: 22.397, rate: 50.2388475 / 3600 },
-  YUKTESHWAR: { name: 'Yukteshwar', value2000: 22.823, rate: 50.2388475 / 3600 }
+  // value2000 = MEAN ayanamsa at J2000.0 TT; propagated with IAU 2006 general
+  // precession in longitude (p_A). Anchors fitted to Swiss Ephemeris 2.10
+  // (residual < 0.01″ 1900-2100). `rate` kept for backward compatibility only.
+  LAHIRI: { name: 'Lahiri (Chitrapaksha)', value2000: 23.8570923, rate: 50.2879 / 3600 },
+  KP: { name: 'KP (Krishnamurti)', value2000: 23.7602400, rate: 50.2879 / 3600 },
+  RAMAN: { name: 'Raman', value2000: 22.4107910, rate: 50.2879 / 3600 },
+  YUKTESHWAR: { name: 'Yukteshwar', value2000: 22.4788030, rate: 50.2879 / 3600 }
 };
 
 // ============================================
@@ -306,4 +309,4 @@ export const RAHU_KAAL = {
 
 // Rahu Kaal in 8ths of daytime: [period_number] 
 // Mon=2, Sat=1, Fri=4, Wed=5, Thu=3, Tue=7, Sun=8
-export const RAHU_KAAL_PERIOD = { 0: 8, 1: 2, 2: 7, 3: 5, 4: 3, 5: 4, 6: 1 };
+export const RAHU_KAAL_PERIOD = { 0: 8, 1: 2, 2: 7, 3: 5, 4: 6, 5: 4, 6: 3 }; // Sun 8th, Mon 2nd, Tue 7th, Wed 5th, Thu 6th, Fri 4th, Sat 3rd octant of daytime

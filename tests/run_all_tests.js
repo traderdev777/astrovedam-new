@@ -24,6 +24,7 @@ import { runAngleNormalizationTests } from './regression/phase5b_angle_normaliza
 import { runSecurityContextTests } from './regression/phase5b1_security_context.test.js';
 import { runPhase5B2NavamsaFPTests } from './regression/phase5b2_navamsa_fp.test.js';
 import { runIndianPlacesTests } from './regression/indian_places_search.test.js';
+import { runAccuracyV2Tests } from './regression/accuracy_v2.test.js';
 
 console.log('===========================================================');
 console.log('🪐 ASTROVEDAM MASTER QA REGRESSION TEST SUITE');
@@ -54,6 +55,7 @@ try {
   results.push(await runSecurityContextTests());
   results.push(await runPhase5B2NavamsaFPTests());
   results.push(await runIndianPlacesTests());
+  results.push(await runAccuracyV2Tests());
 } catch (err) {
   console.error('\n💥 CRITICAL TEST SUITE RUNTIME ERROR:', err);
   process.exit(1);

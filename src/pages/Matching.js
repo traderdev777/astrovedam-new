@@ -8,12 +8,13 @@ import { generateKundali } from '../engines/astrology/kundali.js';
 import { matchHoroscopes } from '../engines/astrology/matching.js';
 import { analyzeDoshas } from '../engines/astrology/dosha.js';
 import { INDIAN_PLACES, renderIndianPlacesDatalist, findIndianPlace } from '../utils/indianPlaces.js';
+import { attachWorldPlaceSearch, placeOffset } from '../utils/places.js';
 import { escapeHtml } from '../utils/escapeHtml.js';
 
 export function renderMatchingPage(container) {
   // Preset defaults matching user's exact case
-  let boyDetails = { name: 'Amit Brijawasi', date: '1994-06-15', time: '08:30', lat: 28.6139, lon: 77.2090, tz: 5.5, city: 'New Delhi, Delhi' };
-  let girlDetails = { name: 'Mahalaxmi Hajeri', date: '1996-09-22', time: '14:15', lat: 19.0760, lon: 72.8777, tz: 5.5, city: 'Mumbai, Maharashtra' };
+  let boyDetails = { name: 'Amit Brijawasi', date: '1994-06-15', time: '08:30', lat: 28.6139, lon: 77.2090, tz: 5.5, tzName: 'Asia/Kolkata', city: 'New Delhi, Delhi' };
+  let girlDetails = { name: 'Mahalaxmi Hajeri', date: '1996-09-22', time: '14:15', lat: 19.0760, lon: 72.8777, tz: 5.5, tzName: 'Asia/Kolkata', city: 'Mumbai, Maharashtra' };
 
   function renderView() {
     container.innerHTML = `
@@ -122,31 +123,23 @@ export function renderMatchingPage(container) {
 
     // Attach groom place listener
     const bCityInput = document.getElementById('m-boy-city-input');
-    const updateBoyCoords = (val) => {
-      const match = findIndianPlace(val);
-      if (match) {
-        document.getElementById('m-boy-lat').value = match.lat;
-        document.getElementById('m-boy-lon').value = match.lon;
-        boyDetails.city = match.name;
-        boyDetails.tz = match.tz;
-      }
-    };
-    bCityInput?.addEventListener('input', (e) => updateBoyCoords(e.target.value));
-    bCityInput?.addEventListener('change', (e) => updateBoyCoords(e.target.value));
+    attachWorldPlaceSearch(bCityInput, document.getElementById('m-boy-places-list'), (match) => {
+      document.getElementById('m-boy-lat').value = match.lat;
+      document.getElementById('m-boy-lon').value = match.lon;
+      boyDetails.city = match.name;
+      boyDetails.tz = match.tz;
+      boyDetails.tzName = match.tzName || null;
+    });
 
     // Attach bride place listener
     const gCityInput = document.getElementById('m-girl-city-input');
-    const updateGirlCoords = (val) => {
-      const match = findIndianPlace(val);
-      if (match) {
-        document.getElementById('m-girl-lat').value = match.lat;
-        document.getElementById('m-girl-lon').value = match.lon;
-        girlDetails.city = match.name;
-        girlDetails.tz = match.tz;
-      }
-    };
-    gCityInput?.addEventListener('input', (e) => updateGirlCoords(e.target.value));
-    gCityInput?.addEventListener('change', (e) => updateGirlCoords(e.target.value));
+    attachWorldPlaceSearch(gCityInput, document.getElementById('m-girl-places-list'), (match) => {
+      document.getElementById('m-girl-lat').value = match.lat;
+      document.getElementById('m-girl-lon').value = match.lon;
+      girlDetails.city = match.name;
+      girlDetails.tz = match.tz;
+      girlDetails.tzName = match.tzName || null;
+    });
 
     document.getElementById('calculate-match-btn')?.addEventListener('click', calculateAndRenderResults);
     calculateAndRenderResults();
@@ -172,8 +165,10 @@ export function renderMatchingPage(container) {
     const safeBCity = escapeHtml(bCity || 'City');
     const safeGCity = escapeHtml(gCity || 'City');
 
-    const boyK = generateKundali(bDate, bTime, bLat, bLon, boyDetails.tz);
-    const girlK = generateKundali(gDate, gTime, gLat, gLon, girlDetails.tz);
+    const boyTz = boyDetails.tzName ? placeOffset(boyDetails, bDate, bTime) : boyDetails.tz;
+    const girlTz = girlDetails.tzName ? placeOffset(girlDetails, gDate, gTime) : girlDetails.tz;
+    const boyK = generateKundali(bDate, bTime, bLat, bLon, boyTz);
+    const girlK = generateKundali(gDate, gTime, gLat, gLon, girlTz);
 
     const match = matchHoroscopes(boyK, girlK);
     const boyDoshas = analyzeDoshas(boyK);

@@ -9,7 +9,7 @@ import { store } from '../utils/store.js';
 export function renderNumerologyPage(container) {
   let nameInput = 'Supreeth Thakur';
   let dateInput = '1995-10-24';
-  let phoneInput = '+91 901 908 8160';
+  let phoneInput = '';
 
   function renderView() {
     const profile = generateNumerologyProfile(nameInput, dateInput, phoneInput);
@@ -41,7 +41,7 @@ export function renderNumerologyPage(container) {
               </div>
               <div class="form-group">
                 <label class="form-label">Mobile Phone Number</label>
-                <input type="text" id="num-phone" class="form-input" value="${escapeHtml(phoneInput)}" placeholder="+91 901 908 8160" />
+                <input type="text" id="num-phone" class="form-input" value="${escapeHtml(phoneInput)}" placeholder="+91 98765 43210 (optional)" />
               </div>
             </div>
             <div style="display: flex; justify-content: flex-end;">
@@ -180,11 +180,6 @@ export function renderNumerologyPage(container) {
                 </div>
               </div>
               <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                ${profile.mobile.isMasterVip ? `
-                  <span style="padding: 4px 12px; border-radius: 9999px; background: rgba(218,165,32,0.2); color: var(--gold-400); border: 1px solid var(--gold-500); font-weight: 800; font-size: var(--text-xs);">
-                    👑 MASTER VIP NUMBER (+91 901 908 8160)
-                  </span>
-                ` : ""}
                 <span style="padding: 4px 12px; border-radius: 9999px; font-weight: 800; font-size: var(--text-xs); background: ${profile.mobile.isSuitable ? "rgba(16,185,129,0.15)" : "rgba(239,68,68,0.15)"}; color: ${profile.mobile.isSuitable ? "#10B981" : "#EF4444"}; border: 1px solid ${profile.mobile.isSuitable ? "#10B981" : "#EF4444"};">
                   ${profile.mobile.shubhStatus}
                 </span>

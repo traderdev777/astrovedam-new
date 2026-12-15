@@ -22,15 +22,25 @@ function signedDiff(val, ref) {
   return diff;
 }
 
-// Independent IAU spherical astronomy reference function (Meeus Ch. 14)
+// Independent IAU spherical astronomy reference function (Meeus Ch. 12, 14, 22).
+// Apparent frame: GAST = GMST + Δψ·cos ε, true obliquity ε = ε0 + Δε (Meeus 22 low-precision
+// nutation, ~0.5″), matching the apparent frame of the planets and the true ayanamsa
+// (Swiss Ephemeris convention). Production uses astronomy-engine's IAU2000B nutation.
 function calculateIndependentAscendant(jd, lat, lon) {
   const T = julianCenturies(jd);
   let GMST = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + T * T * (0.000387933 - T / 38710000);
-  GMST = norm360(GMST);
+  const Om = (125.04452 - 1934.136261 * T) * DEG;
+  const L = (280.4665 + 36000.7698 * T) * DEG;
+  const Lp = (218.3165 + 481267.8813 * T) * DEG;
+  const dPsi = (-17.20 * Math.sin(Om) - 1.32 * Math.sin(2 * L) - 0.23 * Math.sin(2 * Lp) + 0.21 * Math.sin(2 * Om)) / 3600;
+  const dEps = (9.20 * Math.cos(Om) + 0.57 * Math.cos(2 * L) + 0.10 * Math.cos(2 * Lp) - 0.09 * Math.cos(2 * Om)) / 3600;
+  const eps0 = 23.43929111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600;
+  const epsTrue = eps0 + dEps;
+  GMST = norm360(GMST + dPsi * Math.cos(epsTrue * DEG));
   const LST = norm360(GMST + lon);
   const LSTrad = LST * DEG;
   const latRad = lat * DEG;
-  const eps = (23.4393 - 0.013 * T) * DEG;
+  const eps = epsTrue * DEG;
 
   const y = Math.cos(LSTrad);
   const x = -Math.sin(eps) * Math.tan(latRad) - Math.cos(eps) * Math.sin(LSTrad);
@@ -86,7 +96,7 @@ export async function runAscendantTests() {
     const deltaDeg = Math.abs(signedDiff(prodAscTrop, refAscTrop));
     const deltaArcMin = deltaDeg * 60;
 
-    assert(deltaArcMin < 0.01, "[" + c.id + "] calculateAscendant matches independent IAU reference within 0.01 arcmin (" + deltaArcMin.toFixed(4) + "')");
+    assert(deltaArcMin < 0.03, "[" + c.id + "] calculateAscendant matches independent IAU reference within 0.03 arcmin (" + deltaArcMin.toFixed(4) + "')");
     assert(Math.abs(deltaDeg - 180) > 10, "[" + c.id + "] Ascendant is NOT inverted by 180° (anti-Descendant guard)");
 
     // Verify Kundali integration

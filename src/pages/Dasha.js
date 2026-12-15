@@ -10,7 +10,7 @@ export function renderDashaPage(container) {
   let kundali = store.currentKundali;
   if (!kundali) {
     const saved = store.getSavedBirthDetails();
-    kundali = generateKundali(saved.date, saved.time, saved.latitude, saved.longitude, saved.timezone, saved.ayanamsa);
+    kundali = generateKundali(saved.date, saved.time, saved.latitude, saved.longitude, saved.timezone, saved.ayanamsa, { nodeType: saved.nodeType });
     store.currentKundali = kundali;
   }
 

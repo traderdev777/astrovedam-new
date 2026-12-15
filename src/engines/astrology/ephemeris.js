@@ -5,6 +5,7 @@
  */
 
 import { AYANAMSA, RASHIS } from './constants.js';
+import { tropicalLongitude as preciseTropical, trueNodeLongitude, earthTilt, gastDegrees } from './precise.js';
 
 const DEG = Math.PI / 180;
 const RAD = 180 / Math.PI;
@@ -173,14 +174,30 @@ function norm360(deg) {
 }
 
 /**
- * Calculate Ayanamsa for a given Julian Day
+ * IAU 2006 general precession in longitude p_A (degrees) for T Julian centuries TT from J2000.
  */
-export function getAyanamsa(jd, system = 'LAHIRI') {
-  const T = julianCenturies(jd);
-  const yearsFrom2000 = T * 100;
-  const ayan = AYANAMSA[system];
-  if (!ayan) return AYANAMSA.LAHIRI.value2000 + yearsFrom2000 * AYANAMSA.LAHIRI.rate;
-  return ayan.value2000 + yearsFrom2000 * ayan.rate;
+export function generalPrecession(T) {
+  return (5028.796195 * T + 1.1054348 * T * T + 0.00007964 * T * T * T
+    - 0.000023857 * T * T * T * T - 0.0000000383 * T * T * T * T * T) / 3600;
+}
+
+/**
+ * Calculate Ayanamsa for a given Julian Day (UT).
+ * Precession-based model matching Swiss Ephemeris (Lahiri/KP/Raman/Yukteshwar)
+ * to < 0.1″. By default returns the TRUE ayanamsa (mean + nutation in longitude),
+ * which is what must be subtracted from apparent tropical longitudes to obtain
+ * sidereal positions identical to Swiss Ephemeris SEFLG_SIDEREAL output.
+ * @param {number} jd - Julian Day (UT)
+ * @param {string} [system='LAHIRI']
+ * @param {{mean?: boolean}} [opts] - mean=true omits nutation
+ */
+export function getAyanamsa(jd, system = 'LAHIRI', opts = {}) {
+  const ayan = AYANAMSA[system] || AYANAMSA.LAHIRI;
+  const jdTT = utcToTT(jd);
+  const T = (jdTT - 2451545.0) / 36525.0;
+  const mean = ayan.value2000 + generalPrecession(T);
+  if (opts.mean) return mean;
+  return mean + earthTilt(jd).dpsi;
 }
 
 /**
@@ -938,27 +955,49 @@ export function ketuLongitude(jd) {
 }
 
 /**
- * Get all planetary tropical longitudes
+ * Mean lunar node including nutation (apparent), matching Swiss Ephemeris SE_MEAN_NODE.
  */
-export function getAllTropicalLongitudes(jd) {
+export function meanNodeApparent(jd) {
+  return norm360(rahuLongitude(utcToTT(jd)) + earthTilt(jd).dpsi);
+}
+
+/**
+ * Get all planetary tropical (apparent, of-date) longitudes.
+ * Sun..Saturn come from astronomy-engine (arcsecond class, verified vs Swiss Ephemeris).
+ * @param {number} jd - Julian Day (UT)
+ * @param {{nodeType?: 'mean'|'true', legacy?: boolean}} [opts]
+ */
+export function getAllTropicalLongitudes(jd, opts = {}) {
+  const nodeType = opts.nodeType === 'true' ? 'true' : 'mean';
+  if (opts.legacy) {
+    return {
+      Sun: sunLongitude(jd), Moon: moonLongitude(jd), Mars: marsLongitude(jd), Mercury: mercuryLongitude(jd),
+      Jupiter: jupiterLongitude(jd), Venus: venusLongitude(jd), Saturn: saturnLongitude(jd),
+      Rahu: rahuLongitude(jd), Ketu: ketuLongitude(jd)
+    };
+  }
+  const rahu = nodeType === 'true' ? trueNodeLongitude(jd) : meanNodeApparent(jd);
   return {
-    Sun: sunLongitude(jd),
-    Moon: moonLongitude(jd),
-    Mars: marsLongitude(jd),
-    Mercury: mercuryLongitude(jd),
-    Jupiter: jupiterLongitude(jd),
-    Venus: venusLongitude(jd),
-    Saturn: saturnLongitude(jd),
-    Rahu: rahuLongitude(jd),
-    Ketu: ketuLongitude(jd)
+    Sun: preciseTropical('Sun', jd),
+    Moon: preciseTropical('Moon', jd),
+    Mars: preciseTropical('Mars', jd),
+    Mercury: preciseTropical('Mercury', jd),
+    Jupiter: preciseTropical('Jupiter', jd),
+    Venus: preciseTropical('Venus', jd),
+    Saturn: preciseTropical('Saturn', jd),
+    Rahu: rahu,
+    Ketu: norm360(rahu + 180)
   };
 }
 
 /**
  * Convert tropical to sidereal (Vedic) longitudes
+ * @param {number} jd - Julian Day (UT)
+ * @param {string} [ayanamsaSystem='LAHIRI']
+ * @param {{nodeType?: 'mean'|'true'}} [opts]
  */
-export function getSiderealLongitudes(jd, ayanamsaSystem = 'LAHIRI') {
-  const tropical = getAllTropicalLongitudes(jd);
+export function getSiderealLongitudes(jd, ayanamsaSystem = 'LAHIRI', opts = {}) {
+  const tropical = getAllTropicalLongitudes(jd, opts);
   const ayanamsa = getAyanamsa(jd, ayanamsaSystem);
   const sidereal = {};
   for (const [planet, lon] of Object.entries(tropical)) {
@@ -971,26 +1010,20 @@ export function getSiderealLongitudes(jd, ayanamsaSystem = 'LAHIRI') {
  * Calculate the Ascendant (Lagna) for given time and location
  */
 export function calculateAscendant(jd, latitude, longitude) {
-  const T = julianCenturies(jd);
-  
-  // Greenwich Mean Sidereal Time
-  let GMST = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + T * T * (0.000387933 - T / 38710000);
-  GMST = norm360(GMST);
-  
-  // Local Sidereal Time
-  let LST = norm360(GMST + longitude);
+  // Apparent (true) local sidereal time and true obliquity of date, so the
+  // tropical ascendant is on the same (apparent) frame as the planets and the
+  // true ayanamsa. Matches Swiss Ephemeris house ascendant to ~1″.
+  const LST = norm360(gastDegrees(jd) + longitude);
   const LSTrad = LST * DEG;
   const latRad = latitude * DEG;
-  
-  // Obliquity of ecliptic
-  const eps = (23.4393 - 0.013 * T) * DEG;
-  
+  const eps = earthTilt(jd).tobl * DEG;
+
   // Ascendant calculation (true rising eastern intersection of horizon and ecliptic)
   const y = Math.cos(LSTrad);
   const x = -Math.sin(eps) * Math.tan(latRad) - Math.cos(eps) * Math.sin(LSTrad);
   let asc = Math.atan2(y, x) * RAD;
   asc = norm360(asc);
-  
+
   return asc;
 }
 

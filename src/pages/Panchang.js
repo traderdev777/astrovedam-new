@@ -5,13 +5,16 @@
 
 import { calculateDailyPanchang } from '../engines/astrology/panchang.js';
 import { INDIAN_PLACES, renderIndianPlacesDatalist, findIndianPlace } from '../utils/indianPlaces.js';
+import { attachWorldPlaceSearch } from '../utils/places.js';
+import { formatOffset } from '../utils/timezone.js';
 
 export function renderPanchangPage(container) {
-  let selectedDate = new Date().toISOString().split('T')[0];
-  let selectedPlace = INDIAN_PLACES[0]; // New Delhi default
+  const _now = new Date();
+  let selectedDate = new Date(_now.getTime() - _now.getTimezoneOffset() * 60000).toISOString().split('T')[0]; // local date
+  let selectedPlace = { ...INDIAN_PLACES[0], tzName: 'Asia/Kolkata' }; // New Delhi default
 
   function renderView() {
-    const panchang = calculateDailyPanchang(selectedDate, selectedPlace.lat, selectedPlace.lon, selectedPlace.tz);
+    const panchang = calculateDailyPanchang(selectedDate, selectedPlace.lat, selectedPlace.lon, selectedPlace.tzName || selectedPlace.tz);
 
     container.innerHTML = `
       <div class="panchang-page">
@@ -22,14 +25,14 @@ export function renderPanchangPage(container) {
               📅 Daily Vedic Panchang & Choghadiya
             </h2>
             <p style="color: var(--text-secondary); font-size: var(--text-sm);">
-              Authentic 5 limbs of time, auspicious Muhurtas, Rahu Kaal, and 24 planetary Horas for any Indian city.
+              5 limbs at sunrise with end times, auspicious Muhurtas, Rahu Kaal, Choghadiya and 24 planetary Horas for any city.
             </p>
           </div>
           <div style="display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <label style="font-size: var(--text-xs); font-weight: 600; color: var(--gold-400);">City:</label>
               <input type="text" id="panchang-place-input" list="panchang-indian-places" class="form-input" 
-                     value="${selectedPlace.name}" style="width: 220px; padding: 6px 12px; font-size: 12px;" autocomplete="off" />
+                     value="${selectedPlace.name.replace(/"/g, '&quot;')}" style="width: 220px; padding: 6px 12px; font-size: 12px;" autocomplete="off" />
               ${renderIndianPlacesDatalist('panchang-indian-places')}
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -43,9 +46,11 @@ export function renderPanchangPage(container) {
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-6); font-size: 11px; color: var(--text-tertiary);">
           <span>📍 <strong>${selectedPlace.name}</strong></span>
           <span>&bull;</span>
-          <span>Lat: ${selectedPlace.lat.toFixed(2)}°N, Lon: ${selectedPlace.lon.toFixed(2)}°E</span>
+          <span>Lat: ${Math.abs(selectedPlace.lat).toFixed(2)}°${selectedPlace.lat >= 0 ? 'N' : 'S'}, Lon: ${Math.abs(selectedPlace.lon).toFixed(2)}°${selectedPlace.lon >= 0 ? 'E' : 'W'}</span>
           <span>&bull;</span>
-          <span>Solar Noon & Sunrise adjusted for geographic longitude</span>
+          <span>${selectedPlace.tzName ? selectedPlace.tzName + ' ' : ''}UTC${formatOffset(panchang.utcOffset)}</span>
+          <span>&bull;</span>
+          <span>Limbs at sunrise; times are local</span>
         </div>
 
         <!-- The 5 Limbs (Pancha-Anga) Cards -->
@@ -60,8 +65,9 @@ export function renderPanchangPage(container) {
               ${panchang.tithi.nameHi}
             </div>
             <div style="font-size: 11px; color: var(--gold-300); margin-top: 6px;">
-              ${panchang.tithi.paksha} Paksha &bull; Deity: ${panchang.tithi.deity}
+              ${panchang.tithi.paksha} Paksha &bull; till ${panchang.tithi.endTime}
             </div>
+            ${panchang.tithi.sequence.length > 1 ? `<div style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px;">then ${panchang.tithi.sequence.slice(1).map(s => `${s.name}${s.endHour < (24 + panchang.sunriseHour) ? ' till ' + s.endTime : ''}`).join(', then ')}</div>` : ''}
           </div>
 
           <!-- Nakshatra -->
@@ -74,8 +80,9 @@ export function renderPanchangPage(container) {
               ${panchang.nakshatra.nameHi}
             </div>
             <div style="font-size: 11px; color: var(--gold-300); margin-top: 6px;">
-              Lord: ${panchang.nakshatra.lord} &bull; Pada ${panchang.nakshatra.pada}
+              Lord: ${panchang.nakshatra.lord} &bull; till ${panchang.nakshatra.endTime}
             </div>
+            ${panchang.nakshatra.sequence.length > 1 ? `<div style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px;">then ${panchang.nakshatra.sequence.slice(1).map(s => `${s.name}${s.endHour < (24 + panchang.sunriseHour) ? ' till ' + s.endTime : ''}`).join(', then ')}</div>` : ''}
           </div>
 
           <!-- Yoga -->
@@ -88,8 +95,9 @@ export function renderPanchangPage(container) {
               ${panchang.yoga.nameHi}
             </div>
             <div style="font-size: 11px; color: ${panchang.yoga.nature === 'Auspicious' ? '#10B981' : '#EF4444'}; margin-top: 6px; font-weight: 600;">
-              ${panchang.yoga.nature}
+              ${panchang.yoga.nature} &bull; till ${panchang.yoga.endTime}
             </div>
+            ${panchang.yoga.sequence.length > 1 ? `<div style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px;">then ${panchang.yoga.sequence.slice(1).map(s => `${s.name}${s.endHour < (24 + panchang.sunriseHour) ? ' till ' + s.endTime : ''}`).join(', then ')}</div>` : ''}
           </div>
 
           <!-- Karana & Vaara -->
@@ -99,8 +107,9 @@ export function renderPanchangPage(container) {
               ${panchang.karana.name}
             </div>
             <div style="font-size: 11px; color: var(--text-secondary);">
-              Karana: ${panchang.karana.nameHi} (${panchang.karana.nature})
+              ${panchang.karana.nameHi} (${panchang.karana.nature}) &bull; till ${panchang.karana.endTime}
             </div>
+            ${panchang.karana.sequence.length > 1 ? `<div style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px;">then ${panchang.karana.sequence.slice(1).map(s => `${s.name}${s.endHour < (24 + panchang.sunriseHour) ? ' till ' + s.endTime : ''}`).join(', then ')}</div>` : ''}
             <div style="font-size: 11px; color: var(--gold-300); margin-top: 6px; font-weight: 600;">
               Vaara: ${panchang.weekday} (${panchang.weekdayHi})
             </div>
@@ -120,6 +129,14 @@ export function renderPanchangPage(container) {
               <div style="display: flex; justify-content: space-between; padding: 8px; background: rgba(255,255,255,0.02); border-radius: 6px;">
                 <span style="color: var(--text-secondary);">Sunset (सूर्यास्त)</span>
                 <strong style="color: #F59E0B;">${panchang.sunset}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px; background: rgba(255,255,255,0.02); border-radius: 6px;">
+                <span style="color: var(--text-secondary);">Moonrise (चंद्रोदय)</span>
+                <strong style="color: #CBD5E1;">${panchang.moonrise}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 8px; background: rgba(255,255,255,0.02); border-radius: 6px;">
+                <span style="color: var(--text-secondary);">Moonset (चंद्रास्त)</span>
+                <strong style="color: #CBD5E1;">${panchang.moonset}</strong>
               </div>
             </div>
           </div>
@@ -233,15 +250,11 @@ export function renderPanchangPage(container) {
     });
 
     const pPlaceInput = document.getElementById('panchang-place-input');
-    const updatePanchangPlace = (val) => {
-      const match = findIndianPlace(val);
-      if (match) {
-        selectedPlace = match;
-        renderView();
-      }
-    };
-    pPlaceInput?.addEventListener('input', (e) => updatePanchangPlace(e.target.value));
-    pPlaceInput?.addEventListener('change', (e) => updatePanchangPlace(e.target.value));
+    attachWorldPlaceSearch(pPlaceInput, document.getElementById('panchang-indian-places'), (match) => {
+      if (match.name === selectedPlace.name) return;
+      selectedPlace = match;
+      renderView();
+    });
   }
 
   renderView();

@@ -11,6 +11,7 @@ import { analyzeDoshas } from '../engines/astrology/dosha.js';
 import { renderChart } from '../components/charts/ChartRenderer.js';
 import { store } from '../utils/store.js';
 import { INDIAN_PLACES, renderIndianPlacesDatalist, findIndianPlace } from '../utils/indianPlaces.js';
+import { attachWorldPlaceSearch, placeOffset, timezoneHint } from '../utils/places.js';
 import { renderFullPatrikaReport, escapeHtml } from '../components/reports/FullPatrikaReport.js';
 import { downloadKundaliPdf, showDownloadStatus } from '../utils/pdfDownloader.js';
 
@@ -22,17 +23,19 @@ export function renderKundaliPage(container) {
   const nameVal = urlParams.get('name') || saved.name || 'Aarav Sharma';
   const dateVal = urlParams.get('date') || saved.date || '1995-10-24';
   const timeVal = urlParams.get('time') || saved.time || '10:30';
-  const fatherVal = urlParams.get('father') || saved.fatherName || '';
-  const motherVal = urlParams.get('mother') || saved.motherName || '';
-  let phoneVal = urlParams.get('phone') || saved.phone || '';
-  if (phoneVal.includes('9019088160') || phoneVal.includes('901 908 8160') || phoneVal.trim() === '+91 901 908 8160') {
-    phoneVal = '';
-  }
+  const fatherVal = saved.fatherName || '';
+  const motherVal = saved.motherName || '';
+  // Personal fields (phone, parents' names) are never read from the URL; they stay on-device only.
+  let phoneVal = saved.phone || '';
   const cityVal = urlParams.get('city') || saved.city || 'Varanasi (Kashi / Banaras), UP';
-  const latVal = urlParams.get('lat') ? parseFloat(urlParams.get('lat')) : (saved.latitude || 25.3176);
+  const latVal = urlParams.get('lat') ? parseFloat(urlParams.get('lat')) : (Number.isFinite(saved.latitude) ? saved.latitude : 25.3176);
   const lonVal = urlParams.get('lon') ? parseFloat(urlParams.get('lon')) : (saved.longitude || 82.9739);
-  const tzVal = urlParams.get('tz') ? parseFloat(urlParams.get('tz')) : (saved.timezone || 5.5);
+  const tzVal = urlParams.get('tz') ? parseFloat(urlParams.get('tz')) : (Number.isFinite(saved.timezone) ? saved.timezone : 5.5);
   const ayanVal = urlParams.get('ayanamsa') || saved.ayanamsa || 'LAHIRI';
+  const nodeVal = saved.nodeType === 'true' ? 'true' : 'mean';
+  // IANA zone of the birth place (offset is re-derived for the birth date/time incl. DST/war time)
+  let currentTzName = saved.tzName || (!urlParams.get('tz') && Number(tzVal) === 5.5 ? 'Asia/Kolkata' : null);
+  let tzManual = !!saved.tzManual;
 
   container.innerHTML = `
     <div class="kundali-page">
@@ -92,11 +95,11 @@ export function renderKundaliPage(container) {
           <div class="form-row">
             <div class="form-group" style="grid-column: span 2;">
               <label class="form-label" style="display: flex; justify-content: space-between;">
-                <span>📍 Place of Birth (Search All Indian Cities, Tirthas & Towns)</span>
-                <span style="color: var(--gold-400); font-size: 11px;">350+ Places across India (Including Chirala & AP Towns)</span>
+                <span>📍 Place of Birth (Indian cities, Tirthas & towns + 34,000 world cities)</span>
+                <span style="color: var(--gold-400); font-size: 11px;">Timezone & DST set automatically</span>
               </label>
               <input type="text" id="k-place-input" list="k-indian-places-list" class="form-input" 
-                     placeholder="Type to search e.g. Chirala, Tirupati, Vijayawada, Varanasi, Bengaluru..." 
+                     placeholder="Type to search e.g. Chirala, Varanasi, Bengaluru, London, New Jersey..." 
                      value="${escapeHtml(cityVal)}" autocomplete="off" />
               ${renderIndianPlacesDatalist('k-indian-places-list')}
             </div>
@@ -128,8 +131,9 @@ export function renderKundaliPage(container) {
               <input type="number" step="0.0001" id="k-lon" class="form-input" value="${lonVal}" required />
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" style="font-size: 11px;">Timezone (UTC)</label>
-              <input type="number" step="0.1" id="k-tz" class="form-input" value="${tzVal}" readonly style="background: rgba(0,0,0,0.2); opacity: 0.8;" />
+              <label class="form-label" style="font-size: 11px;">Timezone (UTC offset, hours)</label>
+              <input type="number" step="0.0001" min="-12" max="14" id="k-tz" class="form-input" value="${tzVal}" />
+              <div id="k-tz-hint" style="font-size: 10px; color: var(--text-tertiary); margin-top: 4px; line-height: 1.3;"></div>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
               <label class="form-label" style="font-size: 11px;">Ayanamsa</label>
@@ -138,6 +142,13 @@ export function renderKundaliPage(container) {
                 <option value="KP" ${ayanVal === 'KP' ? 'selected' : ''}>KP (Krishnamurti Paddhati)</option>
                 <option value="RAMAN" ${ayanVal === 'RAMAN' ? 'selected' : ''}>B.V. Raman</option>
                 <option value="YUKTESHWAR" ${ayanVal === 'YUKTESHWAR' ? 'selected' : ''}>Sri Yukteshwar</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" style="font-size: 11px;">Rahu / Ketu</label>
+              <select id="k-node" class="form-input" style="font-size: 12px;">
+                <option value="mean" ${nodeVal === 'mean' ? 'selected' : ''}>Mean Node</option>
+                <option value="true" ${nodeVal === 'true' ? 'selected' : ''}>True Node</option>
               </select>
             </div>
           </div>
@@ -187,28 +198,35 @@ export function renderKundaliPage(container) {
     calculateAndRender(false);
   });
 
-  // Autocomplete place input listener
+  // Place search: Indian list + lazy-loaded world cities, with IANA timezone
   const placeInput = document.getElementById('k-place-input');
-  placeInput?.addEventListener('input', (e) => {
-    const val = e.target.value;
-    const match = findIndianPlace(val);
-    if (match) {
-      document.getElementById('k-lat').value = match.lat;
-      document.getElementById('k-lon').value = match.lon;
-      document.getElementById('k-tz').value = match.tz;
+  const tzInput = document.getElementById('k-tz');
+  const refreshTimezone = () => {
+    const date = document.getElementById('k-date')?.value || dateVal;
+    const time = document.getElementById('k-time')?.value || timeVal;
+    const lat = parseFloat(document.getElementById('k-lat')?.value);
+    const lon = parseFloat(document.getElementById('k-lon')?.value);
+    let off = parseFloat(tzInput?.value);
+    if (currentTzName && !tzManual) {
+      off = placeOffset({ tzName: currentTzName }, date, time);
+      if (tzInput) tzInput.value = Math.round(off * 10000) / 10000;
     }
+    const hint = document.getElementById('k-tz-hint');
+    if (hint) hint.textContent = timezoneHint({ tzName: tzManual ? null : currentTzName, lat, lon }, date, off) + (tzManual ? ' (entered manually)' : '');
+  };
+  attachWorldPlaceSearch(placeInput, document.getElementById('k-indian-places-list'), (place) => {
+    document.getElementById('k-lat').value = place.lat;
+    document.getElementById('k-lon').value = place.lon;
+    currentTzName = place.tzName || null;
+    tzManual = false;
+    if (!currentTzName && tzInput) tzInput.value = place.tz;
+    refreshTimezone();
+    calculateAndRender(false);
   });
-
-  placeInput?.addEventListener('change', (e) => {
-    const val = e.target.value;
-    const match = findIndianPlace(val);
-    if (match) {
-      document.getElementById('k-lat').value = match.lat;
-      document.getElementById('k-lon').value = match.lon;
-      document.getElementById('k-tz').value = match.tz;
-      calculateAndRender(false);
-    }
-  });
+  tzInput?.addEventListener('input', () => { tzManual = true; refreshTimezone(); });
+  document.getElementById('k-date')?.addEventListener('change', refreshTimezone);
+  document.getElementById('k-time')?.addEventListener('change', refreshTimezone);
+  refreshTimezone();
 
   const triggerPdfModeAndCalculate = (autoDownload = true) => {
     activeViewMode = 'pdf';
@@ -280,18 +298,22 @@ export function renderKundaliPage(container) {
     const fatherName = document.getElementById('k-father')?.value || fatherVal;
     const motherName = document.getElementById('k-mother')?.value || motherVal;
     const phone = document.getElementById('k-phone') ? document.getElementById('k-phone').value.trim() : '';
-    const lat = parseFloat(document.getElementById('k-lat')?.value) || latVal;
-    const lon = parseFloat(document.getElementById('k-lon')?.value) || lonVal;
-    const tz = parseFloat(document.getElementById('k-tz')?.value) || tzVal;
+    const latParsed = parseFloat(document.getElementById('k-lat')?.value);
+    const lonParsed = parseFloat(document.getElementById('k-lon')?.value);
+    const lat = Number.isFinite(latParsed) ? latParsed : latVal;
+    const lon = Number.isFinite(lonParsed) ? lonParsed : lonVal;
+    const tzParsed = parseFloat(document.getElementById('k-tz')?.value);
+    const tz = Number.isFinite(tzParsed) ? tzParsed : tzVal;
     const ayanamsa = document.getElementById('k-ayanamsa')?.value || ayanVal;
+    const nodeType = document.getElementById('k-node')?.value === 'true' ? 'true' : 'mean';
 
-    const userInputs = { name, date, time, city, fatherName, motherName, phone, latitude: lat, longitude: lon, timezone: tz, ayanamsa, lang: selectedReportLang };
+    const userInputs = { name, date, time, city, fatherName, motherName, phone, latitude: lat, longitude: lon, timezone: tz, tzName: currentTzName, tzManual, ayanamsa, nodeType, lang: selectedReportLang };
 
     // Save to store
     store.saveBirthDetails(userInputs);
 
     // Generate Kundali & Navamsa
-    const kundali = generateKundali(date, time, lat, lon, tz, ayanamsa);
+    const kundali = generateKundali(date, time, lat, lon, tz, ayanamsa, { nodeType });
     store.currentKundali = kundali;
     const navamsa = generateNavamsaChart(kundali);
 
@@ -357,36 +379,19 @@ export function renderKundaliPage(container) {
       });
 
       // Helper function to build sharable URL
-      const getShareUrl = () => {
-        const shareParams = new URLSearchParams({
-          name: userInputs.name,
-          date: userInputs.date,
-          time: userInputs.time,
-          city: userInputs.city,
-          lat: userInputs.latitude,
-          lon: userInputs.longitude,
-          phone: userInputs.phone || '',
-          father: userInputs.fatherName || '',
-          mother: userInputs.motherName || '',
-          lang: selectedReportLang,
-          view: 'pdf'
-        });
-        return `${window.location.origin}${window.location.pathname}?${shareParams.toString()}`;
-      };
+      // Privacy: shared links carry NO personal data (no name, birth date/time/place,
+      // phone or parents' names). Recipients open the app and enter their own details.
+      const getShareUrl = () => `${window.location.origin}${window.location.pathname}#kundali`;
 
       // 3. Attach WhatsApp share trigger
       document.getElementById('trigger-whatsapp-share-btn')?.addEventListener('click', () => {
         const moon = kundali.planets.find(p => p.name === 'Moon');
         const shareUrl = getShareUrl();
-        const text = `🕉️ *AstroVeda • 9-Page Comprehensive Vedic Mahapatrika*\n\n` +
-          `👤 *Seeker:* ${userInputs.name}\n` +
-          `📅 *DOB:* ${userInputs.date} (${userInputs.time})\n` +
-          `📍 *Place:* ${userInputs.city}\n` +
+        const text = `🕉️ *AstroVedam • Vedic Kundali*\n\n` +
           `♈ *Lagna:* ${kundali.lagna.rashiName} (${kundali.lagna.rashiNameHi})\n` +
           `🌙 *Moon Sign:* ${moon.rashiName} (${moon.rashiNameHi})\n` +
           `⭐ *Nakshatra:* ${moon.nakshatraName} (Pada ${moon.pada})\n\n` +
-          `📜 *View & Download Full 9-Page Patrika in ${selectedReportLang.toUpperCase()}:*\n${shareUrl}\n\n` +
-          `📞 *Acharya Helpline:* +91 901 908 8160`;
+          `📜 *Make your own free 9-page Kundali:*\n${shareUrl}`;
           
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
       });
@@ -396,7 +401,7 @@ export function renderKundaliPage(container) {
         const shareUrl = getShareUrl();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareUrl).then(() => {
-            showToast('✨ Sharable Patrika Link copied to clipboard!');
+            showToast('✨ App link copied. Your birth details are not included.');
           }).catch(() => {
             prompt('Copy this Sharable Patrika URL:', shareUrl);
           });

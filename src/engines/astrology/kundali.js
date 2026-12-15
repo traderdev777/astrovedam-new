@@ -9,7 +9,9 @@ import { RASHIS, GRAHAS, NAKSHATRAS, BHAVAS } from './constants.js';
 /**
  * Generate complete Janam Kundali
  */
-export function generateKundali(birthDate, birthTime, latitude, longitude, timezone, ayanamsaSystem = 'LAHIRI') {
+export function generateKundali(birthDate, birthTime, latitude, longitude, timezone, ayanamsaSystem = 'LAHIRI', options = {}) {
+  const nodeType = (options && options.nodeType === 'true') ? 'true' : 'mean';
+  if (!ayanamsaSystem) ayanamsaSystem = 'LAHIRI';
   // Validate input parameters strictly (DEF-01 & DEF-02 & Phase 5B.1)
   if (!birthDate || typeof birthDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
     throw new TypeError('generateKundali requires a valid birthDate string in YYYY-MM-DD format');
@@ -58,14 +60,14 @@ export function generateKundali(birthDate, birthTime, latitude, longitude, timez
   const utcHour = hour - timezone;
   const utcMin = minute;
   
-  // Calculate Julian Day
-  const jd = dateToJD(year, month, day, utcHour, utcMin);
+  // Calculate Julian Day (seconds are preserved)
+  const jd = dateToJD(year, month, day, utcHour, utcMin, second);
   
   // Get Ayanamsa
   const ayanamsa = getAyanamsa(jd, ayanamsaSystem);
   
   // Get sidereal planetary positions
-  const planets = getSiderealLongitudes(jd, ayanamsaSystem);
+  const planets = getSiderealLongitudes(jd, ayanamsaSystem, { nodeType });
   
   // Calculate Ascendant (Lagna)
   const tropicalAsc = calculateAscendant(jd, latitude, longitude);
@@ -155,7 +157,8 @@ export function generateKundali(birthDate, birthTime, latitude, longitude, timez
       longitude,
       timezone,
       ayanamsaSystem,
-      ayanamsaValue: ayanamsa.toFixed(4)
+      ayanamsaValue: ayanamsa.toFixed(4),
+      nodeType
     },
     lagna: {
       longitude: ascendant,

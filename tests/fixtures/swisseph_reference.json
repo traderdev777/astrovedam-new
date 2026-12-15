@@ -1,0 +1,629 @@
+{
+ "source": "Swiss Ephemeris 2.10.03 (swisseph-wasm 1.0.0), SEFLG_SWIEPH; generated 2026-12-15",
+ "sunrise": [
+  {
+   "city": "Mumbai",
+   "date": "2026-12-15",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461389.565095,
+   "sunsetJD": 2461390.0230905
+  },
+  {
+   "city": "Delhi",
+   "date": "2026-12-15",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461389.5667361,
+   "sunsetJD": 2461389.9973649
+  },
+  {
+   "city": "Bengaluru",
+   "date": "2026-12-15",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461389.5441205,
+   "sunsetJD": 2461390.0178598
+  },
+  {
+   "city": "Kolkata",
+   "date": "2026-12-15",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461389.5268322,
+   "sunsetJD": 2461389.9752851
+  },
+  {
+   "city": "London",
+   "date": "2026-12-15",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "zone": "Europe/London",
+   "sunriseJD": 2461389.8331128,
+   "sunsetJD": 2461390.1607429
+  },
+  {
+   "city": "New York",
+   "date": "2026-12-15",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "zone": "America/New_York",
+   "sunriseJD": 2461390.0090079,
+   "sunsetJD": 2461390.3954422
+  },
+  {
+   "city": "Mumbai",
+   "date": "2026-03-21",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461120.5500232,
+   "sunsetJD": 2461121.0552916
+  },
+  {
+   "city": "Delhi",
+   "date": "2026-03-21",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461120.5377206,
+   "sunsetJD": 2461121.0436476
+  },
+  {
+   "city": "Bengaluru",
+   "date": "2026-03-21",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461120.537055,
+   "sunsetJD": 2461121.0419961
+  },
+  {
+   "city": "Kolkata",
+   "date": "2026-03-21",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461120.5069441,
+   "sunsetJD": 2461121.0123928
+  },
+  {
+   "city": "London",
+   "date": "2026-03-21",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "zone": "Europe/London",
+   "sunriseJD": 2461120.7508047,
+   "sunsetJD": 2461121.2605247
+  },
+  {
+   "city": "New York",
+   "date": "2026-03-21",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "zone": "America/New_York",
+   "sunriseJD": 2461120.9567211,
+   "sunsetJD": 2461121.4647344
+  },
+  {
+   "city": "Mumbai",
+   "date": "2026-06-21",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461212.5221417,
+   "sunsetJD": 2461213.0754453
+  },
+  {
+   "city": "Delhi",
+   "date": "2026-06-21",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461212.4957999,
+   "sunsetJD": 2461213.0777209
+  },
+  {
+   "city": "Bengaluru",
+   "date": "2026-06-21",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461212.5171667,
+   "sunsetJD": 2461213.0542113
+  },
+  {
+   "city": "Kolkata",
+   "date": "2026-06-21",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461212.4741508,
+   "sunsetJD": 2461213.037389
+  },
+  {
+   "city": "London",
+   "date": "2026-06-21",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "zone": "Europe/London",
+   "sunriseJD": 2461212.6549956,
+   "sunsetJD": 2461213.3482353
+  },
+  {
+   "city": "New York",
+   "date": "2026-06-21",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "zone": "America/New_York",
+   "sunriseJD": 2461212.8924272,
+   "sunsetJD": 2461213.521299
+  },
+  {
+   "city": "Mumbai",
+   "date": "2027-09-23",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461671.5399222,
+   "sunsetJD": 2461672.0446067
+  },
+  {
+   "city": "Delhi",
+   "date": "2027-09-23",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461671.5276557,
+   "sunsetJD": 2461672.0327072
+  },
+  {
+   "city": "Bengaluru",
+   "date": "2027-09-23",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461671.526919,
+   "sunsetJD": 2461672.0314743
+  },
+  {
+   "city": "Kolkata",
+   "date": "2027-09-23",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "zone": "Asia/Kolkata",
+   "sunriseJD": 2461671.4968233,
+   "sunsetJD": 2461672.001654
+  },
+  {
+   "city": "London",
+   "date": "2027-09-23",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "zone": "Europe/London",
+   "sunriseJD": 2461671.7414772,
+   "sunsetJD": 2461672.248039
+  },
+  {
+   "city": "New York",
+   "date": "2027-09-23",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "zone": "America/New_York",
+   "sunriseJD": 2461671.9474972,
+   "sunsetJD": 2461672.4525722
+  }
+ ],
+ "ayanamsa": [
+  {
+   "system": "LAHIRI",
+   "jd": 2415020.5,
+   "trueAyanamsa": 22.46537322,
+   "meanAyanamsa": 22.46053059
+  },
+  {
+   "system": "KP",
+   "jd": 2415020.5,
+   "trueAyanamsa": 22.36852076,
+   "meanAyanamsa": 22.36367813
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2415020.5,
+   "trueAyanamsa": 21.01907176,
+   "meanAyanamsa": 21.01422913
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2415020.5,
+   "trueAyanamsa": 21.08708374,
+   "meanAyanamsa": 21.08224111
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2433282.5,
+   "trueAyanamsa": 23.15780758,
+   "meanAyanamsa": 23.15872514
+  },
+  {
+   "system": "KP",
+   "jd": 2433282.5,
+   "trueAyanamsa": 23.06095519,
+   "meanAyanamsa": 23.06187276
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2433282.5,
+   "trueAyanamsa": 21.71150619,
+   "meanAyanamsa": 21.71242376
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2433282.5,
+   "trueAyanamsa": 21.77951818,
+   "meanAyanamsa": 21.78043575
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2443791.5,
+   "trueAyanamsa": 23.55999536,
+   "meanAyanamsa": 23.56057585
+  },
+  {
+   "system": "KP",
+   "jd": 2443791.5,
+   "trueAyanamsa": 23.46314302,
+   "meanAyanamsa": 23.46372351
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2443791.5,
+   "trueAyanamsa": 22.11369402,
+   "meanAyanamsa": 22.11427451
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2443791.5,
+   "trueAyanamsa": 22.18170601,
+   "meanAyanamsa": 22.18228649
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2451544.5,
+   "trueAyanamsa": 23.85320349,
+   "meanAyanamsa": 23.85707323
+  },
+  {
+   "system": "KP",
+   "jd": 2451544.5,
+   "trueAyanamsa": 23.75635118,
+   "meanAyanamsa": 23.76022092
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2451544.5,
+   "trueAyanamsa": 22.40690218,
+   "meanAyanamsa": 22.41077192
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2451544.5,
+   "trueAyanamsa": 22.47491417,
+   "meanAyanamsa": 22.47878391
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2455000.5,
+   "trueAyanamsa": 23.99313325,
+   "meanAyanamsa": 23.98924969
+  },
+  {
+   "system": "KP",
+   "jd": 2455000.5,
+   "trueAyanamsa": 23.89628094,
+   "meanAyanamsa": 23.89239739
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2455000.5,
+   "trueAyanamsa": 22.54683194,
+   "meanAyanamsa": 22.54294839
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2455000.5,
+   "trueAyanamsa": 22.61484393,
+   "meanAyanamsa": 22.61096037
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2461389.5,
+   "trueAyanamsa": 24.23632044,
+   "meanAyanamsa": 24.23361469
+  },
+  {
+   "system": "KP",
+   "jd": 2461389.5,
+   "trueAyanamsa": 24.13946816,
+   "meanAyanamsa": 24.1367624
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2461389.5,
+   "trueAyanamsa": 22.79001916,
+   "meanAyanamsa": 22.7873134
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2461389.5,
+   "trueAyanamsa": 22.85803115,
+   "meanAyanamsa": 22.85532539
+  },
+  {
+   "system": "LAHIRI",
+   "jd": 2466154.5,
+   "trueAyanamsa": 24.41154732,
+   "meanAyanamsa": 24.41587754
+  },
+  {
+   "system": "KP",
+   "jd": 2466154.5,
+   "trueAyanamsa": 24.31469505,
+   "meanAyanamsa": 24.31902527
+  },
+  {
+   "system": "RAMAN",
+   "jd": 2466154.5,
+   "trueAyanamsa": 22.96524605,
+   "meanAyanamsa": 22.96957627
+  },
+  {
+   "system": "YUKTESHWAR",
+   "jd": 2466154.5,
+   "trueAyanamsa": 23.03325804,
+   "meanAyanamsa": 23.03758826
+  }
+ ],
+ "planets": [
+  {
+   "jd": 2433355.75,
+   "lat": 28.6139,
+   "lon": 77.209,
+   "lahiri": {
+    "Sun": 330.927708,
+    "Moon": 292.033031,
+    "Mercury": 319.286295,
+    "Venus": 288.365595,
+    "Mars": 161.896388,
+    "Jupiter": 300.458163,
+    "Saturn": 142.251478,
+    "MeanRahu": 345.072819,
+    "TrueRahu": 344.316333,
+    "Ascendant": 60.474639
+   }
+  },
+  {
+   "jd": 2443791.6875,
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "lahiri": {
+    "Sun": 172.962355,
+    "Moon": 273.351651,
+    "Mercury": 179.883941,
+    "Venus": 208.055722,
+    "Mars": 200.303967,
+    "Jupiter": 102.189774,
+    "Saturn": 135.693755,
+    "MeanRahu": 152.051134,
+    "TrueRahu": 153.066385,
+    "Ascendant": 226.290565
+   }
+  },
+  {
+   "jd": 2448074,
+   "lat": 19.076,
+   "lon": 72.8777,
+   "lahiri": {
+    "Sun": 75.671379,
+    "Moon": 183.273955,
+    "Mercury": 74.171964,
+    "Venus": 43.970286,
+    "Mars": 358.644649,
+    "Jupiter": 85.685881,
+    "Saturn": 269.257266,
+    "MeanRahu": 285.122714,
+    "TrueRahu": 283.941992,
+    "Ascendant": 231.41884
+   }
+  },
+  {
+   "jd": 2451545,
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "lahiri": {
+    "Sun": 256.515696,
+    "Moon": 199.470529,
+    "Mercury": 248.036055,
+    "Venus": 217.712566,
+    "Mars": 304.11008,
+    "Jupiter": 1.399865,
+    "Saturn": 16.542441,
+    "MeanRahu": 101.187424,
+    "TrueRahu": 100.100801,
+    "Ascendant": 0.161368
+   }
+  },
+  {
+   "jd": 2455336.5,
+   "lat": 40.7128,
+   "lon": -74.006,
+   "lahiri": {
+    "Sun": 34.888127,
+    "Moon": 111.838132,
+    "Mercury": 11.09917,
+    "Venus": 65.939593,
+    "Mars": 116.888869,
+    "Jupiter": 333.330293,
+    "Saturn": 153.92438,
+    "MeanRahu": 260.268231,
+    "TrueRahu": 258.763575,
+    "Ascendant": 213.865647
+   }
+  },
+  {
+   "jd": 2461390.104167,
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "lahiri": {
+    "Sun": 239.38885,
+    "Moon": 310.769293,
+    "Mercury": 229.925627,
+    "Venus": 194.108089,
+    "Mars": 132.416502,
+    "Jupiter": 122.777446,
+    "Saturn": 343.714242,
+    "MeanRahu": 299.47568,
+    "TrueRahu": 297.987298,
+    "Ascendant": 101.653997
+   }
+  },
+  {
+   "jd": 2464361.333333,
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "lahiri": {
+    "Sun": 289.447361,
+    "Moon": 227.518854,
+    "Mercury": 273.877554,
+    "Venus": 245.150826,
+    "Mars": 230.319882,
+    "Jupiter": 346.316578,
+    "Saturn": 96.618909,
+    "MeanRahu": 142.024359,
+    "TrueRahu": 140.752581,
+    "Ascendant": 297.196639
+   }
+  }
+ ],
+ "ends": [
+  {
+   "date": "2026-12-15",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 5.5,
+   "sunriseJD": 2461389.565095,
+   "tithi": {
+    "indexAtSunrise": 5,
+    "endJD": 2461390.1596573
+   },
+   "nakshatra": {
+    "indexAtSunrise": 22,
+    "endJD": 2461389.766107
+   },
+   "yoga": {
+    "indexAtSunrise": 13,
+    "endJD": 2461389.8388849
+   },
+   "karana": {
+    "indexAtSunrise": 10,
+    "endJD": 2461389.6195423
+   }
+  },
+  {
+   "date": "2026-01-14",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "sunriseJD": 2461054.5729829,
+   "tithi": {
+    "indexAtSunrise": 25,
+    "endJD": 2461055.0161566
+   },
+   "nakshatra": {
+    "indexAtSunrise": 16,
+    "endJD": 2461055.3985868
+   },
+   "yoga": {
+    "indexAtSunrise": 9,
+    "endJD": 2461055.101296
+   },
+   "karana": {
+    "indexAtSunrise": 51,
+    "endJD": 2461055.0161566
+   }
+  },
+  {
+   "date": "2027-04-07",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "tz": 5.5,
+   "sunriseJD": 2461502.5294175,
+   "tithi": {
+    "indexAtSunrise": 0,
+    "endJD": 2461503.4576803
+   },
+   "nakshatra": {
+    "indexAtSunrise": 26,
+    "endJD": 2461503.0387425
+   },
+   "yoga": {
+    "indexAtSunrise": 25,
+    "endJD": 2461502.5809344
+   },
+   "karana": {
+    "indexAtSunrise": 0,
+    "endJD": 2461502.9783322
+   }
+  },
+  {
+   "date": "2025-10-20",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.5,
+   "sunriseJD": 2460968.5035833,
+   "tithi": {
+    "indexAtSunrise": 28,
+    "endJD": 2460968.9273998
+   },
+   "nakshatra": {
+    "indexAtSunrise": 12,
+    "endJD": 2460969.1159354
+   },
+   "yoga": {
+    "indexAtSunrise": 26,
+    "endJD": 2460969.3784226
+   },
+   "karana": {
+    "indexAtSunrise": 57,
+    "endJD": 2460968.9273998
+   }
+  },
+  {
+   "date": "2026-07-04",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": "America/New_York",
+   "sunriseJD": 2461225.8960573,
+   "tithi": {
+    "indexAtSunrise": 19,
+    "endJD": 2461226.8342369
+   },
+   "nakshatra": {
+    "indexAtSunrise": 23,
+    "endJD": 2461226.904829
+   },
+   "yoga": {
+    "indexAtSunrise": 1,
+    "endJD": 2461225.9803926
+   },
+   "karana": {
+    "indexAtSunrise": 38,
+    "endJD": 2461226.3193512
+   }
+  }
+ ]
+}

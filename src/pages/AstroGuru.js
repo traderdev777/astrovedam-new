@@ -6,6 +6,7 @@
 import { store } from '../utils/store.js';
 import { getAstroGuruResponse, prepareChartContext } from '../engines/astroguru/advisor.js';
 import { INDIAN_PLACES, renderIndianPlacesDatalist, findIndianPlace } from '../utils/indianPlaces.js';
+import { attachWorldPlaceSearch, placeOffset } from '../utils/places.js';
 import { LOCALIZED_RASHIS, LOCALIZED_PLANETS } from '../i18n/patrikaTranslations.js';
 import { LOCALIZED_NAKSHATRAS } from '../i18n/predictionTranslations.js';
 
@@ -568,21 +569,16 @@ function setupEventListeners(container, savedBirth) {
 
   // City Autocomplete input and change
   const cityInput = document.getElementById('g-city');
-  const updateGuruCity = () => {
-    if (!cityInput) return;
-    const found = findIndianPlace(cityInput.value);
-    if (found) {
-      const gLat = document.getElementById('g-lat');
-      const gLon = document.getElementById('g-lon');
-      const gTz = document.getElementById('g-tz');
-      if (gLat) gLat.value = found.lat;
-      if (gLon) gLon.value = found.lon;
-      if (gTz) gTz.value = found.tz;
-      cityInput.value = found.label || found.name;
-    }
-  };
-  cityInput?.addEventListener('input', updateGuruCity);
-  cityInput?.addEventListener('change', updateGuruCity);
+  let guruTzName = savedBirth.tzName || (Number(savedBirth.timezone || 5.5) === 5.5 ? 'Asia/Kolkata' : null);
+  attachWorldPlaceSearch(cityInput, document.getElementById('guru-places-list'), (found) => {
+    const gLat = document.getElementById('g-lat');
+    const gLon = document.getElementById('g-lon');
+    const gTz = document.getElementById('g-tz');
+    if (gLat) gLat.value = found.lat;
+    if (gLon) gLon.value = found.lon;
+    if (gTz && Number.isFinite(found.tz)) gTz.value = found.tz;
+    guruTzName = found.tzName || null;
+  });
 
   // Save updated birth details
   form?.addEventListener('submit', (e) => {
@@ -593,10 +589,11 @@ function setupEventListeners(container, savedBirth) {
     const city = document.getElementById('g-city').value;
     const lat = parseFloat(document.getElementById('g-lat').value) || 16.8302;
     const lon = parseFloat(document.getElementById('g-lon').value) || 75.7100;
-    const tz = parseFloat(document.getElementById('g-tz').value) || 5.5;
+    const tzField = parseFloat(document.getElementById('g-tz').value);
+    const tz = guruTzName ? placeOffset({ tzName: guruTzName }, date, time) : (Number.isFinite(tzField) ? tzField : 5.5);
     const ayan = document.getElementById('g-ayan').value || 'LAHIRI';
 
-    const newBirth = { name, date, time, city, latitude: lat, longitude: lon, timezone: tz, ayanamsa: ayan, phone: '' };
+    const newBirth = { name, date, time, city, latitude: lat, longitude: lon, timezone: tz, tzName: guruTzName, ayanamsa: ayan, phone: '' };
     store.saveBirthDetails(newBirth);
     store.currentKundali = null; // Re-generate
 
@@ -835,7 +832,7 @@ function downloadConsultationDoc(msg) {
       </div>
 
       <div style="text-align: center; font-size: 11px; color: #94A3B8; margin-top: 25px;">
-        AstroVeda &bull; Generated on ${new Date().toLocaleDateString()} &bull; Helpline: +91 901 908 8160
+        AstroVeda &bull; Generated on ${new Date().toLocaleDateString()}
       </div>
       <script>
         window.onload = () => { window.print(); };

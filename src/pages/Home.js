@@ -6,22 +6,20 @@ import { calculateDailyPanchang } from '../engines/astrology/panchang.js';
 import { store } from '../utils/store.js';
 
 export function renderHomePage(container, navigateTo) {
-  const todayStr = new Date().toISOString().split('T')[0];
+  const _now = new Date();
+  const todayStr = new Date(_now.getTime() - _now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const panchang = calculateDailyPanchang(todayStr);
 
   container.innerHTML = `
-    <!-- Permitted Client Unlimited Banner -->
-    <div class="vip-client-banner glass-card" style="margin-bottom: var(--space-8); border: 1px solid rgba(218,165,32,0.4); background: linear-gradient(90deg, rgba(218,165,32,0.15), rgba(124,58,237,0.15));">
+    <!-- Welcome Banner -->
+    <div class="glass-card" style="margin-bottom: var(--space-8); border: 1px solid rgba(218,165,32,0.4); background: linear-gradient(90deg, rgba(218,165,32,0.15), rgba(124,58,237,0.15));">
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4);">
         <div style="display: flex; align-items: center; gap: var(--space-3);">
-          <span style="font-size: 1.8rem;">👑</span>
+          <span style="font-size: 1.8rem;">🕉️</span>
           <div>
-            <div style="font-weight: 700; color: var(--gold-400); font-size: var(--text-base); display: flex; align-items: center; gap: 8px;">
-              <span>Permitted Client Unlimited Access</span>
-              <span style="background: rgba(16, 185, 129, 0.2); color: #10B981; border: 1px solid #10B981; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">UNLIMITED VIP ACTIVE</span>
-            </div>
+            <div style="font-weight: 700; color: var(--gold-400); font-size: var(--text-base);">Free Vedic astrology tools</div>
             <div style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 2px;">
-              Exclusive access granted for master consultation & unlimited horoscopes &bull; Helpline: <strong style="color: var(--gold-300);">+91 901 908 8160</strong>
+              Calculations run in your browser. Your birth details stay on this device.
             </div>
           </div>
         </div>
@@ -66,7 +64,7 @@ export function renderHomePage(container, navigateTo) {
         <h3 class="card-title" style="margin: 0;">
           <span>🗓️ Daily Vedic Panchang</span>
           <span style="font-size: var(--text-xs); background: rgba(218,165,32,0.15); color: var(--gold-400); padding: 4px 10px; border-radius: 9999px;">
-            ${panchang.weekday} (${panchang.weekdayHi}), ${todayStr}
+            ${panchang.weekday} (${panchang.weekdayHi}), ${todayStr} &bull; New Delhi &bull; Sunrise ${panchang.sunrise}
           </span>
         </h3>
         <button id="view-full-panchang" class="btn btn-secondary" style="padding: 4px 12px; font-size: var(--text-xs);">
@@ -80,7 +78,7 @@ export function renderHomePage(container, navigateTo) {
           <div style="font-size: var(--text-base); font-weight: 700; color: var(--gold-400); margin-top: 4px;">
             ${panchang.tithi.name} (${panchang.tithi.nameHi})
           </div>
-          <div style="font-size: 11px; color: var(--text-secondary);">${panchang.tithi.paksha} Paksha</div>
+          <div style="font-size: 11px; color: var(--text-secondary);">${panchang.tithi.paksha} Paksha &bull; till ${panchang.tithi.endTime}</div>
         </div>
 
         <div style="padding: var(--space-3); background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
@@ -88,7 +86,7 @@ export function renderHomePage(container, navigateTo) {
           <div style="font-size: var(--text-base); font-weight: 700; color: var(--gold-400); margin-top: 4px;">
             ${panchang.nakshatra.name} (${panchang.nakshatra.nameHi})
           </div>
-          <div style="font-size: 11px; color: var(--text-secondary);">Lord: ${panchang.nakshatra.lord} &bull; Pada ${panchang.nakshatra.pada}</div>
+          <div style="font-size: 11px; color: var(--text-secondary);">Lord: ${panchang.nakshatra.lord} &bull; till ${panchang.nakshatra.endTime}</div>
         </div>
 
         <div style="padding: var(--space-3); background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
