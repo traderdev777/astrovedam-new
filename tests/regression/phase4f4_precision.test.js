@@ -47,7 +47,7 @@ export async function runPhase4F4PrecisionTests() {
   }
 
   // Load canonical reference cases
-  const refPath = path.resolve(__dirname, "../../scratch/reference_cases.json");
+  const refPath = path.resolve(__dirname, "../fixtures/legacy/reference_cases.json");
   const refCases = JSON.parse(fs.readFileSync(refPath, "utf8"));
 
   // ---------------------------------------------------------------------------
@@ -89,7 +89,7 @@ export async function runPhase4F4PrecisionTests() {
   // [TEST GROUP 2] Independent JPL Horizons Multi-Regime Validation
   // ---------------------------------------------------------------------------
   console.log("\n[TEST GROUP 2] Independent JPL Horizons Multi-Regime Validation:");
-  const indepPath = path.resolve(__dirname, "../../scratch/phase4f4/validation_manifest.json");
+  const indepPath = path.resolve(__dirname, "../fixtures/legacy/phase4f4/validation_manifest.json");
   if (fs.existsSync(indepPath)) {
     const indepCases = JSON.parse(fs.readFileSync(indepPath, "utf8"));
     for (const tc of indepCases) {

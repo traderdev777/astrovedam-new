@@ -45,7 +45,7 @@ export async function runPhase4F1PrecisionTests() {
   }
 
   // Load canonical reference cases
-  const refPath = path.resolve(__dirname, '../../scratch/reference_cases.json');
+  const refPath = path.resolve(__dirname, '../fixtures/legacy/reference_cases.json');
   const refCases = JSON.parse(fs.readFileSync(refPath, 'utf8'));
 
   // ---------------------------------------------------------------------------
@@ -138,7 +138,7 @@ export async function runPhase4F1PrecisionTests() {
   // [TEST GROUP 5] Independent JPL Horizons Historical Validation (1920-2080)
   // ---------------------------------------------------------------------------
   console.log('\n[TEST GROUP 5] Independent JPL Horizons Historical Validation (1920-2080):');
-  const histPath = path.resolve(__dirname, '../../scratch/phase4f1/historical_validation_results.json');
+  const histPath = path.resolve(__dirname, '../fixtures/legacy/phase4f1/historical_validation_results.json');
   if (fs.existsSync(histPath)) {
     const histData = JSON.parse(fs.readFileSync(histPath, 'utf8'));
     for (const hd of histData) {

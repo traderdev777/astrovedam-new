@@ -107,7 +107,7 @@ export async function runPhase4F6CorrectionTests() {
   // ---------------------------------------------------------------------------
   console.log("\n[TEST GROUP 2] Complete 31-Case JPL Horizons Reference Validation:");
 
-  const canonicalPath = path.resolve(__dirname, "../../scratch/reference_cases.json");
+  const canonicalPath = path.resolve(__dirname, "../fixtures/legacy/reference_cases.json");
   const canonicalCases = JSON.parse(fs.readFileSync(canonicalPath, "utf8"));
   let maxCanonicalErr = 0;
   for (const c of canonicalCases) {
@@ -133,7 +133,7 @@ export async function runPhase4F6CorrectionTests() {
   assert(maxCanonicalErr <= 0.28, `Canonical cases maximum observed residual is ${maxCanonicalErr.toFixed(2)}' (well inside 1.0' tolerance)`);
 
   // Independent 10 multi-regime validation
-  const val10Path = path.resolve(__dirname, "../../scratch/phase4f5/validation_manifest.json");
+  const val10Path = path.resolve(__dirname, "../fixtures/legacy/phase4f5/validation_manifest.json");
   if (fs.existsSync(val10Path)) {
     const val10Cases = JSON.parse(fs.readFileSync(val10Path, "utf8"));
     let maxVal10Err = 0;
@@ -157,7 +157,7 @@ export async function runPhase4F6CorrectionTests() {
   }
 
   // Expanded 12 multi-regime validation
-  const val12Path = path.resolve(__dirname, "../../scratch/phase4f5a/expanded_validation_manifest.json");
+  const val12Path = path.resolve(__dirname, "../fixtures/legacy/phase4f5a/expanded_validation_manifest.json");
   if (fs.existsSync(val12Path)) {
     const val12Cases = JSON.parse(fs.readFileSync(val12Path, "utf8"));
     let maxVal12Err = 0;
