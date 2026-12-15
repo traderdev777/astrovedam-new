@@ -3,7 +3,7 @@
 > **Sanatan Hindu Vedic Astrology, Numerology & Vaastu Shastra Web Platform**  
 > *Accurate Astronomical Ephemeris • Interactive North & South Indian Charts • High-Precision Dasha Calculations • 9-Page Janampatrika PDF Export*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-gold?style=for-the-badge&logo=github)](https://traderdev777.github.io/AstroVedam/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-gold?style=for-the-badge&logo=github)](https://traderdev777.github.io/astrovedam-new/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![Built with Vite](https://img.shields.io/badge/Vite-5.x-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
 
@@ -11,7 +11,7 @@
 
 ## 🌟 Live Application
 Experience the live application hosted on GitHub Pages:  
-👉 **[https://traderdev777.github.io/AstroVedam/](https://traderdev777.github.io/AstroVedam/)**
+👉 **[https://traderdev777.github.io/astrovedam-new/](https://traderdev777.github.io/astrovedam-new/)**
 
 ---
 
